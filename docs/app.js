@@ -150,7 +150,7 @@
     return class extends Base {
       renderVals() {
         const D = window.CIA_DADOS, av = D.avisos || [];
-        return Object.assign(super.renderVals(), { leitura: D.leitura || {}, temAvisos: av.length > 0, nAvisos: av.length });
+        return Object.assign(super.renderVals(), { leitura: D.leitura || {}, temAvisos: !!(window.CIA_CONFIG && window.CIA_CONFIG.MOSTRAR_AVISOS) && av.length > 0, nAvisos: av.length });
       }
     };
   }
