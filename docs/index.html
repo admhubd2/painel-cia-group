@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050006">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Cia Group">
+<title>Cia Group · Fluxo de caixa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- Entrada: usuário e senha únicos da diretoria -->
+<section id="entrada" class="entrada" hidden>
+  <div class="entrada-col">
+    <div class="entrada-marca">
+      <img src="icones/logo-cia-group-branco.png" alt="Cia Group" width="220" height="29">
+      <span>Fluxo de caixa</span>
+    </div>
+    <form id="form-entrada" class="entrada-form" novalidate>
+      <label>
+        <span>Usuário</span>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Usuário da diretoria" required>
+      </label>
+      <label>
+        <span>Senha</span>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+      </label>
+      <p id="entrada-erro" class="entrada-erro" role="alert" hidden></p>
+      <button id="entrar" type="submit">Entrar</button>
+    </form>
+    <div class="entrada-rodape">
+      <span>Acesso único da diretoria · somente consulta</span>
+      <span>Sem a senha? Fale com o responsável pelo aplicativo.</span>
+      <a href="#instalar">Como instalar no celular</a>
+    </div>
+  </div>
+</section>
+
+<!-- Carregando e falha -->
+<section id="carregando" class="aviso-tela" hidden>
+  <img src="icones/logo-cia-group-preto.png" alt="Cia Group" width="160" height="21">
+  <div class="girando" aria-hidden="true"></div>
+  <p>Lendo as planilhas…</p>
+</section>
+<section id="falha" class="aviso-tela" hidden>
+  <img src="icones/logo-cia-group-preto.png" alt="Cia Group" width="160" height="21">
+  <p id="falha-texto">Não foi possível carregar os números.</p>
+  <div class="aviso-botoes">
+    <button id="falha-tentar" type="button">Tentar de novo</button>
+    <a href="#sair">Sair</a>
+  </div>
+</section>
+
+<!-- As telas Resultado e Fechamento são desenhadas aqui -->
+<div id="tela" hidden></div>
+
+<!-- Instalação -->
+<section id="instalar" class="instalar" hidden>
+  <header>
+    <div class="instalar-icone" aria-hidden="true"><img src="icones/icone-192.png" alt="" width="64" height="64"></div>
+    <div>
+      <img src="icones/logo-cia-group-branco.png" alt="Cia Group" width="128" height="17">
+      <h1>Fluxo de caixa</h1>
+      <span>Painel de caixa dos blocos Cia Group e B2F Negócios</span>
+    </div>
+  </header>
+  <div class="instalar-corpo">
+    <section aria-label="Acesso" class="cartao">
+      <h2>Acesso</h2>
+      <span>Um único usuário e senha para toda a diretoria. Só consulta: os números mudam apenas na planilha.</span>
+    </section>
+    <section aria-label="Instalar no celular" class="cartao">
+      <h2>Instalar no celular</h2>
+      <button id="instalar-agora" type="button" hidden>Instalar agora</button>
+      <div>
+        <span class="instalar-sub">Android · Chrome</span>
+        <ol>
+          <li>Abra o painel no Chrome.</li>
+          <li>Toque no menu de três pontos e em “Instalar aplicativo”.</li>
+          <li>O ícone aparece na tela inicial.</li>
+        </ol>
+      </div>
+      <div>
+        <span class="instalar-sub">iPhone · Safari ou Chrome</span>
+        <ol>
+          <li>Abra o painel no Safari ou no Chrome.</li>
+          <li>Toque em Compartilhar.</li>
+          <li>Escolha “Adicionar à Tela de Início”.</li>
+        </ol>
+      </div>
+      <div>
+        <span class="instalar-sub">Computador · Chrome ou Edge</span>
+        <ol>
+          <li>Abra o painel no navegador.</li>
+          <li>Clique no ícone de instalar, no fim da barra de endereço.</li>
+        </ol>
+      </div>
+    </section>
+    <section aria-label="Como funciona instalado" class="cartao cartao-cinza">
+      <b>Depois de instalado</b>
+      <span>Abre em tela cheia, com ícone próprio. Sem internet, mostra os últimos números carregados e avisa a data.</span>
+    </section>
+    <a id="instalar-voltar" class="botao-contorno" href="#resultado">Voltar ao painel</a>
+  </div>
+</section>
+
+<!-- Avisos da planilha -->
+<dialog id="avisos" class="avisos" aria-labelledby="avisos-titulo">
+  <div class="avisos-topo">
+    <h2 id="avisos-titulo">Avisos da planilha</h2>
+    <button id="avisos-fechar" type="button" aria-label="Fechar">✕</button>
+  </div>
+  <p class="avisos-nota">O painel encontrou estes pontos ao ler as planilhas. Os números não são estimados: o que falta fica de fora e o que está diferente é explicado aqui.</p>
+  <ul id="avisos-lista"></ul>
+</dialog>
+
+<!-- Faixa de situação (sem internet etc.) -->
+<div id="faixa" class="faixa" role="status" hidden>
+  <span id="faixa-texto"></span>
+  <button id="faixa-tentar" type="button">Tentar de novo</button>
+</div>
+
+<script src="config.js"></script>
+<script src="dc.js"></script>
+<script src="telas/resultado.js"></script>
+<script src="telas/fechamento.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
