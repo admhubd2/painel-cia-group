@@ -71,7 +71,6 @@ Instalar aplicativo
 <button type="button" onClick="{{ q.mais }}" aria-label="Próximo" aria-disabled="{{ q.dMais }}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: #F4F3F0; color: {{ q.cMais }}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
 </div>
 </sc-for>
-<span title="{{ chip.dica }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: {{ chip.bg }}; color: {{ chip.fg }}; font-weight: 600">{{ chip.t }}</span>
 </div>
 </div>
 </div>
@@ -271,7 +270,7 @@ Instalar aplicativo
 </div>
 </sc-if>
 <sc-if value="{{ semDados }}" hint-placeholder-val="{{ false }}">
-<section aria-label="Pendência" style="background: #FFFFFF; border: 1px solid #E4E2DD; border-left: 6px solid #D9766A; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<section aria-label="Fechamento indisponível" style="background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ pend.tit }}</h2>
 <span>{{ pend.txt }}</span>
 <span style="color: #584F44">{{ pend.dica }}</span>

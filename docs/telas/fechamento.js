@@ -125,7 +125,7 @@ chip: chip,
 aviso: '',
 tem: tem, semDados: !tem,
 nats: nats, op: op, blocos: blocos, cA: cA, cB: cB,
-pend: { tit: 'Falta o demonstrativo de ' + (fl.length > 4 ? fl.length + ' meses (' + fl[0] + ' a ' + fl[fl.length - 1] + ')' : fl.join(', ')), txt: 'O fechamento de ' + periodo + ' só aparece quando o Demonstrativo do Pacto de todos os meses do período estiver colado na planilha. Nada é estimado.', dica: disp.length ? 'Com demonstrativo na planilha, nesta visão: ' + faixa(disp) + '.' : 'Nenhum mês com demonstrativo nesta visão.' },
+pend: { tit: 'Fechamento de ' + periodo + ' ainda não disponível', txt: 'Ele aparece quando o demonstrativo do Pacto de todos os meses do período estiver colado na planilha.', dica: disp.length ? 'Com demonstrativo na planilha, nesta visão: ' + faixa(disp) + '.' : 'Nenhum mês com demonstrativo nesta visão.' },
 metodo: 'Fonte: Demonstrativo financeiro do Pacto por plano de contas, colado na planilha Cia Group · Demonstrativo. Cada conta entra com o próprio valor, sem repetir o das contas-filhas na conta-mãe. Operacional = receitas e despesas operacionais (001 e 002, sem as retiradas de sócios) e lançamentos sem plano de contas (010); Investimento = 003 e 004; Financiamento = 005, 006 e retiradas de sócios. Valores em R$, arredondados.',
 comp: compo
 };
