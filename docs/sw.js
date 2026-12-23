@@ -1,10 +1,11 @@
 // Guarda os arquivos do aplicativo para ele abrir sem internet. Os números NÃO passam por aqui:
 // o aplicativo guarda a última leitura no próprio aparelho e apaga ao sair.
 // Ao mudar qualquer arquivo do site, aumente a versão abaixo para os aparelhos pegarem a nova.
-const VERSAO = 'cia-painel-v2';
+const VERSAO = 'cia-painel-v3';
 const ARQUIVOS = [
   './', 'index.html', 'estilo.css', 'config.js', 'dc.js', 'app.js', 'manifest.webmanifest',
   'telas/resultado.html', 'telas/resultado.js', 'telas/fechamento.html', 'telas/fechamento.js',
+  'telas/demonstrativo.html', 'telas/demonstrativo.js',
   'icones/logo-cia-group-branco.png', 'icones/logo-cia-group-preto.png', 'icones/icone-192.png',
   'icones/icone-512.png', 'icones/icone-mascaravel-512.png', 'icones/apple-touch-icon.png'
 ];

@@ -13,7 +13,8 @@
   const MN = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
   let logica = null;          // tela desenhada agora
-  let nomeTela = null;        // 'resultado' ou 'fechamento'
+  let nomeTela = null;        // 'resultado', 'fechamento' (Dashboard) ou 'demonstrativo'
+  let extraDemo = null;       // contas abertas e percentual da tela Demonstrativo, guardados ao trocar de tela
   let comum = null;           // visão e período compartilhados entre as telas
   let instalador = null;      // pedido de instalação do navegador (Android e computador)
   let ultimaCarga = 0;
@@ -85,7 +86,7 @@
     localStorage.removeItem(K_SESSAO);
     localStorage.removeItem(K_DADOS);
     window.CIA_DADOS = null;
-    logica = null; nomeTela = null; comum = null;
+    logica = null; nomeTela = null; comum = null; extraDemo = null;
     $('tela').replaceChildren();
   }
 
@@ -122,7 +123,8 @@
   /* ── Telas do painel ── */
   const TELAS_APP = {
     resultado: { titulo: 'Resultado', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, ex: { BRA: true }, hz: null }) },
-    fechamento: { titulo: 'Fechamento', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, fe: {}, cp: null }) }
+    fechamento: { titulo: 'Dashboard', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, fe: {}, cp: null }) },
+    demonstrativo: { titulo: 'Demonstrativo', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, ab: {}, pct: true }) }
   };
 
   // Abre no último mês já encerrado (o mês corrente ainda está sendo lançado).
@@ -166,10 +168,13 @@
 
   async function mostrarTela(nome) {
     const D = window.CIA_DADOS;
-    if (logica) comum = { v: logica.state.v, t: logica.state.t, k: logica.state.k, a: logica.state.a, b: logica.state.b };
+    if (logica) {
+      comum = { v: logica.state.v, t: logica.state.t, k: logica.state.k, a: logica.state.a, b: logica.state.b };
+      if (nomeTela === 'demonstrativo') extraDemo = { ab: logica.state.ab, pct: logica.state.pct };
+    }
     const k = mesPadrao(D);
     const base = comum || { v: 'G', t: 'M', k: k, a: k, b: k };
-    const estado = Object.assign(TELAS_APP[nome].padrao(k), ajustar(base, D));
+    const estado = Object.assign(TELAS_APP[nome].padrao(k), nome === 'demonstrativo' ? extraDemo : null, ajustar(base, D));
     const m = await modelo(nome);
     so('tela');
     logica = window.DC.montar($('tela'), m, comExtras(window.TELAS[nome]), { estado: estado });
@@ -179,7 +184,7 @@
 
   function rota() {
     const h = location.hash.replace('#', '');
-    return h === 'fechamento' || h === 'instalar' ? h : 'resultado';
+    return h === 'fechamento' || h === 'demonstrativo' || h === 'instalar' ? h : 'resultado';
   }
 
   async function abrirRota() {
