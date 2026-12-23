@@ -1,7 +1,7 @@
 // Guarda os arquivos do aplicativo para ele abrir sem internet. Os números NÃO passam por aqui:
 // o aplicativo guarda a última leitura no próprio aparelho e apaga ao sair.
 // Ao mudar qualquer arquivo do site, aumente a versão abaixo para os aparelhos pegarem a nova.
-const VERSAO = 'cia-painel-v3';
+const VERSAO = 'cia-painel-v4';
 const ARQUIVOS = [
   './', 'index.html', 'estilo.css', 'config.js', 'dc.js', 'app.js', 'manifest.webmanifest',
   'telas/resultado.html', 'telas/resultado.js', 'telas/fechamento.html', 'telas/fechamento.js',
@@ -25,8 +25,12 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;                       // pedidos ao servidor (POST) seguem direto
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    // Primeiro a internet (pega a versão nova do site); sem internet, a cópia guardada.
-    e.respondWith(fetch(req).then((r) => {
+    // Primeiro a internet, sempre conferindo com o GitHub se o arquivo mudou (nada de cópia velha
+    // do navegador misturada com arquivo novo); sem internet, a cópia guardada.
+    const fresco = req.mode === 'navigate'
+      ? new Request(req.url, { cache: 'no-cache', redirect: 'manual', credentials: 'same-origin' })
+      : new Request(req, { cache: 'no-cache' });
+    e.respondWith(fetch(fresco).then((r) => {
       if (r.ok) { const copia = r.clone(); caches.open(VERSAO).then((c) => c.put(req, copia)); }
       return r;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));

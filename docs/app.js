@@ -13,7 +13,7 @@
   const MN = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
   let logica = null;          // tela desenhada agora
-  let nomeTela = null;        // 'resultado', 'fechamento' (Dashboard) ou 'demonstrativo'
+  let nomeTela = null;        // 'resultado' (tela Caixa), 'fechamento' (tela Resultado) ou 'demonstrativo'
   let extraDemo = null;       // contas abertas e percentual da tela Demonstrativo, guardados ao trocar de tela
   let comum = null;           // visão e período compartilhados entre as telas
   let instalador = null;      // pedido de instalação do navegador (Android e computador)
@@ -122,8 +122,8 @@
 
   /* ── Telas do painel ── */
   const TELAS_APP = {
-    resultado: { titulo: 'Resultado', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, ex: { BRA: true }, hz: null }) },
-    fechamento: { titulo: 'Dashboard', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, fe: {}, cp: null }) },
+    resultado: { titulo: 'Caixa', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, ex: { BRA: true }, hz: null }) },
+    fechamento: { titulo: 'Resultado', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, fe: {}, cp: null }) },
     demonstrativo: { titulo: 'Demonstrativo', padrao: (k) => ({ v: 'G', t: 'M', k: k, a: k, b: k, ab: {}, pct: true }) }
   };
 
@@ -317,7 +317,20 @@
   });
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Quando sai uma versão nova do site, o aparelho troca para ela e a página recarrega uma vez,
+    // sozinha. Assim ninguém fica com o programa antigo misturado com telas novas.
+    let temControlador = !!navigator.serviceWorker.controller, recarregando = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!temControlador) { temControlador = true; return; }   // primeira visita: só passou a guardar os arquivos
+      if (recarregando) return;
+      recarregando = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      // Procura versão nova sempre que o aplicativo volta para a frente e, aberto, a cada hora.
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      setInterval(() => reg.update().catch(() => {}), 3600000);
+    }).catch(() => {});
   }
 
   /* ── Início ── */

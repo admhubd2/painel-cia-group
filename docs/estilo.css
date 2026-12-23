@@ -1,5 +1,5 @@
 /* Painel Cia Group · estilos
-   As telas Resultado, Dashboard (fechamento) e Demonstrativo trazem o próprio estilo no modelo (como no mockup aprovado).
+   As telas Caixa (fluxo de caixa), Resultado (fechamento) e Demonstrativo trazem o próprio estilo no modelo (como no mockup aprovado).
    Aqui ficam: a base comum, as telas de entrada, instalação e avisos, e os ajustes para celular. */
 
 [hidden] { display: none !important; }
@@ -136,6 +136,8 @@ main a { color: #050006; }
   .dem-barra button { font-size: 13px !important; }
   .dem-rolagem { max-height: 75vh !important; max-height: 75svh !important; }
   .dem-nome { min-width: 140px !important; }
+  /* no celular, Total e Média rolam junto com os meses (só a coluna dos nomes fica parada) */
+  .dem-dir { right: auto !important; }
   .principal .dem-t tfoot th, .principal .dem-t tfoot td { padding: 0 !important; }
   .dem-t tfoot div { padding: 0 6px !important; font-size: 12.5px; }
 }
