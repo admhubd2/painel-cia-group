@@ -1,0 +1,149 @@
+<!-- Tela Demonstrativo do painel. Gerada a partir do mockup aprovado; edite aqui mesmo. Sintaxe em dc.js. -->
+<div class="painel" style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F3F0; color: #050006; font-family: Barlow, 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.4">
+<nav class="lat" aria-label="Blocos e unidades" style="flex: 1 1 250px; box-sizing: border-box; background: #050006; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 22px">
+<div class="lat-marca" style="display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 0">
+<img src="icones/logo-cia-group-branco.png" alt="Cia Group" style="width: 150px; height: 20px">
+<span style="font-size: 11px; font-weight: 600; color: #C9C5BC; letter-spacing: 0.16em; text-transform: uppercase">Painel de fluxo de caixa</span>
+</div>
+<div class="lat-troca" role="group" aria-label="Parte do painel" style="display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid #584F44; border-radius: 10px">
+<a href="#resultado" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Resultado</a>
+<a href="#fechamento" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Dashboard</a>
+<span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Demonstrativo</span>
+</div>
+<div class="lat-unidades" style="display: flex; flex-direction: column; gap: 22px">
+<div class="lat-bloco" style="display: flex; flex-direction: column; gap: 6px">
+<span style="padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C9C5BC">Bloco 1 · Cia Group</span>
+<sc-for list="{{ nav1 }}" as="it" hint-placeholder-count="4">
+<button class="lat-item" type="button" onClick="{{ it.pick }}" aria-pressed="{{ it.on }}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 8px; background: {{ it.bg }}; color: {{ it.fg }}; font-weight: 600; text-align: left; cursor: pointer">
+<span>{{ it.label }}</span>
+<span style="font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums">{{ it.res }}</span>
+</button>
+</sc-for>
+</div>
+<div class="lat-bloco lat-b2" style="display: flex; flex-direction: column; gap: 6px">
+<span style="padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C9C5BC">Bloco 2 · B2F Negócios</span>
+<sc-for list="{{ nav2 }}" as="it" hint-placeholder-count="1">
+<button class="lat-item" type="button" onClick="{{ it.pick }}" aria-pressed="{{ it.on }}" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 0; border-radius: 8px; background: {{ it.bg }}; color: {{ it.fg }}; font-weight: 600; text-align: left; cursor: pointer">
+<span>{{ it.label }}</span>
+<span style="font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums">{{ it.res }}</span>
+</button>
+</sc-for>
+<span class="lat-nota" style="padding: 0 12px; font-size: 12px; color: #C9C5BC">Só visão individual. Não entra na soma do Cia Group. Valores ao lado: resultado do fluxo, em R$ mil.</span>
+</div>
+</div>
+<div class="lat-rodape" style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 12px">
+<sc-if value="{{ temAvisos }}">
+<a href="#avisos" class="lat-botao" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid #584F44; border-radius: 8px; font-weight: 600; text-decoration: none">
+<span>Avisos da planilha</span>
+<span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #D9766A; color: #050006; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{ nAvisos }}</span>
+</a>
+</sc-if>
+<a href="#instalar" class="lat-botao lat-instalar" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid #584F44; border-radius: 8px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg>
+Instalar aplicativo
+</a>
+<div class="lat-info" style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #C9C5BC">
+<span>Somente consulta. Dados da planilha de fluxo de caixa e do Demonstrativo do Pacto, em R$.</span>
+<span>Fluxo atualizado em {{ leitura.fluxo }}</span>
+<span>Demonstrativo atualizado em {{ leitura.demonstrativo }}</span>
+<a href="#sair" class="lat-sair" style="align-self: flex-start; margin-top: 8px; font-weight: 600">Sair</a>
+</div>
+</div>
+</nav>
+<main class="principal" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #584F44">{{ bloco }}</span>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase">{{ nome }}</h1>
+<span style="color: #584F44">{{ sub }}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px">
+<div role="group" aria-label="Tipo de período" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 10px">
+<sc-for list="{{ tipos }}" as="m" hint-placeholder-count="5">
+<button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-width: 76px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 7px; background: {{ m.bg }}; color: {{ m.fg }}; font-weight: 600; cursor: pointer">{{ m.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px">
+<sc-for list="{{ setas }}" as="q" hint-placeholder-count="1">
+<div role="group" aria-label="{{ q.rot }}" style="display: flex; align-items: center; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 10px">
+<span style="padding: 0 4px 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44">{{ q.rot }}</span>
+<button type="button" onClick="{{ q.menos }}" aria-label="Anterior" aria-disabled="{{ q.dMenos }}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: #F4F3F0; color: {{ q.cMenos }}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8 10 12.5"></path></svg></button>
+<span style="min-width: 84px; padding: 0 6px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{ q.label }}</span>
+<button type="button" onClick="{{ q.mais }}" aria-label="Próximo" aria-disabled="{{ q.dMais }}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 7px; background: #F4F3F0; color: {{ q.cMais }}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{ dm.tem }}" hint-placeholder-val="{{ true }}">
+<section class="dem-cartao" aria-label="Demonstrativo" style="background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden">
+<div class="dem-barra" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #E4E2DD">
+<div role="group" aria-label="Abrir e fechar o plano de contas" style="display: flex; flex-wrap: wrap; gap: 2px 20px">
+<button type="button" onClick="{{ dm.expTudo }}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #2D66AE; font-weight: 600; cursor: pointer">Expandir tudo</button>
+<button type="button" onClick="{{ dm.retTudo }}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #2D66AE; font-weight: 600; cursor: pointer">Retrair tudo</button>
+<button type="button" onClick="{{ dm.expNivel }}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #2D66AE; font-weight: 600; cursor: pointer">Expandir um nível</button>
+<button type="button" onClick="{{ dm.retNivel }}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #2D66AE; font-weight: 600; cursor: pointer">Retrair um nível</button>
+</div>
+<button type="button" onClick="{{ dm.togPct }}" aria-pressed="{{ dm.pct }}" style="min-height: 36px; padding: 0 12px; border: 1px solid #E4E2DD; border-radius: 8px; background: {{ dm.pctBg }}; color: {{ dm.pctFg }}; font-weight: 600; cursor: pointer">{{ dm.pctTxt }}</button>
+</div>
+<div class="dem-rolagem" style="overflow: auto; max-height: max(360px, calc(100vh - 230px))">
+<table class="t dem-t" style="width: 100%">
+<thead>
+<tr>
+<th class="dem-nome" scope="col" style="position: sticky; top: 0; left: 0; z-index: 3; background: #FFFFFF; text-align: left; padding: 12px 10px; border-bottom: 2px solid #050006; font-weight: 700">Nome</th>
+<sc-for list="{{ dm.cols }}" as="c" hint-placeholder-count="6">
+<th scope="col" style="position: sticky; top: 0; z-index: 2; background: #FFFFFF; text-align: right; padding: 12px 10px; border-bottom: 2px solid #050006; font-weight: 700; white-space: nowrap">{{ c.t }}<sc-if value="{{ c.sem }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #584F44">sem demonstrativo</span></sc-if></th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ dm.linhas }}" as="l" hint-placeholder-count="8">
+<tr>
+<th class="dem-nome" scope="row" style="position: sticky; left: 0; z-index: 1; background: {{ l.bg }}; text-align: left; padding: 8px 10px; font-weight: {{ l.fw }}; border-bottom: 1px solid #ECEAE6; min-width: 200px">
+<span style="display: inline-flex; align-items: center; gap: 6px; margin-left: {{ l.ind }}px">
+<sc-if value="{{ l.filhos }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ l.tog }}" aria-expanded="{{ l.aberto }}" aria-label="Abrir ou fechar {{ l.nome }}" style="flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: #2D66AE; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer">{{ l.sinal }}</button></sc-if>
+<sc-if value="{{ l.sem }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; display: inline-block; width: 24px"></span></sc-if>
+<span>{{ l.nome }}</span>
+</span>
+</th>
+<sc-for list="{{ l.vals }}" as="x" hint-placeholder-count="6">
+<td style="background: {{ l.bg }}; text-align: right; padding: 8px 10px; border-bottom: 1px solid #ECEAE6; white-space: nowrap; font-weight: {{ l.fw }}; color: {{ x.c }}">{{ x.v }}<sc-if value="{{ x.tp }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #2D66AE">{{ x.p }}</span></sc-if></td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+<tfoot>
+<tr>
+<th class="dem-nome" scope="row" style="position: sticky; left: 0; bottom: 0; z-index: 3; padding: 0; background: #FFFFFF; text-align: left; font-weight: 700; white-space: nowrap">
+<sc-for list="{{ dm.totais }}" as="l" hint-placeholder-count="3">
+<div style="height: 40px; display: flex; align-items: center; padding: 0 10px; background: {{ l.bg }}; box-shadow: {{ l.sh }}; color: {{ l.fg }}">{{ l.rot }}</div>
+</sc-for>
+</th>
+<sc-for list="{{ dm.totCols }}" as="k" hint-placeholder-count="6">
+<td style="position: sticky; bottom: 0; z-index: 2; padding: 0; background: #FFFFFF; text-align: right; font-weight: 700; white-space: nowrap">
+<sc-for list="{{ k.cel }}" as="x" hint-placeholder-count="3">
+<div style="height: 40px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; background: {{ x.bg }}; box-shadow: {{ x.sh }}; color: {{ x.c }}">{{ x.v }}</div>
+</sc-for>
+</td>
+</sc-for>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ dm.vazio }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Demonstrativo indisponível" style="background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ dm.vazioTit }}</h2>
+<span>Ele aparece quando o demonstrativo do Pacto do mês estiver colado na planilha.</span>
+<span style="color: #584F44">{{ dm.dica }}</span>
+</section>
+</sc-if>
+<sc-if value="{{ dm.temNota }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; color: #584F44">{{ dm.nota }}</p>
+</sc-if>
+<sc-if value="{{ dm.tem }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 12px; color: #584F44">{{ dm.fonte }}</p>
+</sc-if>
+</main>
+</div>
