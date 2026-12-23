@@ -27,7 +27,7 @@
  * Quem já entrou continua usando normalmente durante qualquer bloqueio: o bloqueio vale só para entrar.
  */
 
-const VERSAO = '1.0.0';
+const VERSAO = '1.1.0';
 
 const CONFIG = {
   // Identificadores das planilhas (o pedaço entre /d/ e /edit no endereço da planilha).
@@ -246,8 +246,8 @@ function lerComCache_(recarregar) {
 function lerTudo_() {
   const avisos = [];
   const fluxo = lerFluxo_(avisos);
-  const fech = lerDemonstrativo_(fluxo.mi, avisos);
-  return { ml: fluxo.ml, mi: fluxo.mi, mes: fluxo.mes, fech: fech, avisos: avisos.slice(0, 80) };
+  const dem = lerDemonstrativo_(fluxo.mi, avisos);
+  return { ml: fluxo.ml, mi: fluxo.mi, mes: fluxo.mes, fech: dem.fech, demo: dem.demo, avisos: avisos.slice(0, 80) };
 }
 
 // O cache do Apps Script guarda no máximo 100 KB por item: o texto vai em pedaços.
@@ -445,11 +445,13 @@ function lerDemonstrativo_(mi, avisos) {
   const grades = lerIntervalos_(id, unidades.map(function (u) { return intervalo_(ABAS_DEMONSTRATIVO[u], 'A2:D'); })
     .concat(temClasses ? [intervalo_(ABA_CLASSIFICACOES, 'A2:D')] : []));
   const classes = lerClassificacoes_(temClasses ? grades[unidades.length] || [] : null, avisos);
-  const F = {};
+  const F = {}, demo = { nomes: {}, un: {} }, N = mi.length, mesDoNome = {};
   unidades.forEach(function (u, iu) {
     const nomeAba = ABAS_DEMONSTRATIVO[u];
     const v = grades[iu] || [];
     const porMes = {};
+    // Tela Demonstrativo: o valor de cada conta como no relatório do Pacto (a conta-mãe já soma as filhas).
+    const du = { meses: [], v: {}, te: zeros_(N), ts: zeros_(N), res: zeros_(N) };
     v.forEach(function (r, j) {
       if (r.every(function (c) { return c === '' || c == null; })) return;
       const m = mesDaCelula_(r[0]);
@@ -469,10 +471,34 @@ function lerDemonstrativo_(mi, avisos) {
         return;
       }
       const x = contasDoMes_(porMes[m], classes, rot, avisos);
-      if (x) (F[String(i)] = F[String(i)] || {})[u] = x;
+      if (!x) return;
+      (F[String(i)] = F[String(i)] || {})[u] = x;
+      du.meses.push(i);
+      porMes[m].forEach(function (l) {
+        const cod = l[0], nome = l[1], val = l[2];
+        if (val === null) return;
+        if (cod) {
+          if (!(cod in mesDoNome) || i >= mesDoNome[cod]) { demo.nomes[cod] = nome; mesDoNome[cod] = i; } // vale o nome do mês mais recente
+          const arr = du.v[cod] || (du.v[cod] = zeros_(N));
+          arr[i] = r2_(arr[i] + val);
+        } else if (/^total entrada/i.test(nome)) du.te[i] = r2_(val);
+        else if (/^total sa/i.test(nome)) du.ts[i] = r2_(val);
+        else if (/^resultado/i.test(nome)) du.res[i] = r2_(val);
+      });
     });
+    du.meses.sort(function (p, q) { return p - q; });
+    Object.keys(du.v).forEach(function (c) {
+      if (du.v[c].every(function (q) { return Math.abs(q) < 0.005; })) delete du.v[c];
+    });
+    demo.un[u] = du;
   });
-  return F;
+  return { fech: F, demo: demo };
+}
+
+function zeros_(n) {
+  const a = [];
+  for (let i = 0; i < n; i++) a.push(0);
+  return a;
 }
 
 function lerClassificacoes_(v, avisos) {
