@@ -1,4 +1,4 @@
-<!-- Tela Resultado do painel. Gerada a partir do mockup aprovado; edite aqui mesmo. Sintaxe em dc.js. -->
+<!-- Tela Caixa (fluxo de caixa) do painel. Gerada a partir do mockup aprovado; edite aqui mesmo. Sintaxe em dc.js. -->
 <div class="painel" style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F3F0; color: #050006; font-family: Barlow, 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.4">
 <nav class="lat" aria-label="Blocos e unidades" style="flex: 1 1 250px; box-sizing: border-box; background: #050006; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 22px">
 <div class="lat-marca" style="display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 0">
@@ -6,8 +6,8 @@
 <span style="font-size: 11px; font-weight: 600; color: #C9C5BC; letter-spacing: 0.16em; text-transform: uppercase">Painel de fluxo de caixa</span>
 </div>
 <div class="lat-troca" role="group" aria-label="Parte do painel" style="display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid #584F44; border-radius: 10px">
-<span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Resultado</span>
-<a href="#fechamento" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Dashboard</a>
+<span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Caixa</span>
+<a href="#fechamento" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Resultado</a>
 <a href="#demonstrativo" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Demonstrativo</a>
 </div>
 <div class="lat-unidades" style="display: flex; flex-direction: column; gap: 22px">
@@ -143,9 +143,9 @@ Instalar aplicativo
 </div>
 </div>
 </section>
-<section aria-label="Resultado mês a mês" style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<section aria-label="Geração de caixa mês a mês" style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 700">Resultado mês a mês · out/25 a dez/26</h2>
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">{{ titGraf }}</h2>
 <span style="color: #584F44">Maior: {{ maior }} · Menor: {{ menor }}</span>
 </div>
 <div style="display: flex; align-items: flex-start; gap: 5px">
@@ -171,7 +171,7 @@ Instalar aplicativo
 </div>
 </sc-for>
 </div>
-<span style="font-size: 12px; color: #584F44">Clique em um mês do gráfico para ver o resultado dele separado.</span>
+<span style="font-size: 12px; color: #584F44">Clique em um mês do gráfico para ver a geração de caixa dele separada.</span>
 </div>
 </section>
 </div>
@@ -187,7 +187,7 @@ Instalar aplicativo
 <th scope="col" style="width: 20%; text-align: left; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Mês</th>
 <th scope="col" style="width: 22%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Saldo anterior</th>
 <th scope="col" style="width: 22%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Saldo atual</th>
-<th scope="col" style="width: 20%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Resultado</th>
+<th scope="col" style="width: 20%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Geração de caixa</th>
 <th scope="col" style="width: 16%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Situação</th>
 </tr></thead>
 <tbody>
@@ -269,7 +269,7 @@ Instalar aplicativo
 <th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">{{ hIni }}</th>
 <th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">{{ hFim }}</th>
 <th scope="col" style="width: 11%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">% do grupo</th>
-<th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Resultado</th>
+<th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Geração de caixa</th>
 <th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">C/C e caixa</th>
 <th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Aplicações</th>
 <th scope="col" style="width: 12%; text-align: right; padding: 8px 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #584F44; border-bottom: 2px solid #050006">Títulos</th>

@@ -1,4 +1,4 @@
-<!-- Tela Dashboard (fechamento) do painel. Gerada a partir do mockup aprovado; edite aqui mesmo. Sintaxe em dc.js. -->
+<!-- Tela Resultado (fechamento) do painel. Gerada a partir do mockup aprovado; edite aqui mesmo. Sintaxe em dc.js. -->
 <div class="painel" style="position: relative; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F4F3F0; color: #050006; font-family: Barlow, 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.4">
 <nav class="lat" aria-label="Blocos e unidades" style="flex: 1 1 250px; box-sizing: border-box; background: #050006; color: #FFFFFF; padding: 24px 16px; display: flex; flex-direction: column; gap: 22px">
 <div class="lat-marca" style="display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 0">
@@ -6,8 +6,8 @@
 <span style="font-size: 11px; font-weight: 600; color: #C9C5BC; letter-spacing: 0.16em; text-transform: uppercase">Painel de fluxo de caixa</span>
 </div>
 <div class="lat-troca" role="group" aria-label="Parte do painel" style="display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid #584F44; border-radius: 10px">
-<a href="#resultado" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Resultado</a>
-<span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Dashboard</span>
+<a href="#resultado" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Caixa</a>
+<span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Resultado</span>
 <a href="#demonstrativo" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Demonstrativo</a>
 </div>
 <div class="lat-unidades" style="display: flex; flex-direction: column; gap: 22px">
@@ -28,7 +28,7 @@
 <span style="font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums">{{ it.res }}</span>
 </button>
 </sc-for>
-<span class="lat-nota" style="padding: 0 12px; font-size: 12px; color: #C9C5BC">Só visão individual. Não entra na soma do Cia Group. Valores ao lado: resultado do fluxo, em R$ mil.</span>
+<span class="lat-nota" style="padding: 0 12px; font-size: 12px; color: #C9C5BC">Só visão individual. Não entra na soma do Cia Group. Valores ao lado: geração de caixa, em R$ mil.</span>
 </div>
 </div>
 <div class="lat-rodape" style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 12px">
@@ -77,8 +77,19 @@ Instalar aplicativo
 </div>
 <sc-if value="{{ tem }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="cartao-res" style="flex: 1 1 260px; box-sizing: border-box; background: #050006; color: #FFFFFF; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #C9C5BC">{{ rt.tit }}</span>
+<span style="font-size: 12px; color: #C9C5BC">{{ rt.per }}</span>
+</div>
+<span style="font-size: 28px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap">{{ rt.v }}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; max-width: 320px; font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9C5BC">Total de entradas</span><span>{{ rt.e }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9C5BC">Total de saídas</span><span>{{ rt.s }}</span></div>
+</div>
+</div>
 <sc-for list="{{ nats }}" as="q" hint-placeholder-count="3">
-<div style="flex: 1 1 260px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<div class="cartao-nat" style="flex: 1 1 260px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E2DD; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
 <span style="display: flex; align-items: center; gap: 8px; font-weight: 700"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: {{ q.cor }}"></span>{{ q.nome }}</span>
 <span style="font-size: 12px; color: #584F44">{{ q.per }}</span>

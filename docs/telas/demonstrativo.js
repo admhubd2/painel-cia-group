@@ -30,7 +30,7 @@ const periodo = multi ? ML[a] + ' a ' + ML[b] : ML[a];
 const UN = grupo ? ['AC', 'LR', 'CF'] : [v];
 const temMes = (i) => UN.every((u) => DM.un[u] && DM.un[u].meses.indexOf(i) >= 0);
 const cols = []; for (let i = a; i <= b; i++) cols.push(i);
-const ok = cols.map(temMes), algum = ok.some((q) => q);
+const ok = cols.map(temMes), algum = ok.some((q) => q), nOk = ok.filter((q) => q).length, nDiv = nOk || 1;
 const soma = (c, i) => UN.reduce((s, u) => s + ((DM.un[u].v[c] || [])[i] || 0), 0);
 const somaT = (k, i) => UN.reduce((s, u) => s + (DM.un[u][k][i] || 0), 0);
 const zero = (q) => Math.abs(q) < 0.005;
@@ -54,23 +54,30 @@ if (q === null) return { v: '', c: '#050006', tp: false, p: '' };
 const mostra = pct && desp && !zero(q) && Math.abs(w) >= 0.005;
 return { v: fv(q), c: zero(q) ? '#77716A' : '#050006', tp: mostra, p: mostra ? (Math.abs(q) / w * 100).toFixed(2).replace('.', ',') + '%' : '' };
 };
+const nM = cols.length, SEP = 'inset 1px 0 0 #D9D5CE';
+const tipoCol = (j) => (j < nM ? 'm' : j === nM ? 't' : 'a');
+const dirCol = (j) => (tipoCol(j) === 'm' ? 'auto' : tipoCol(j) === 't' ? '120px' : '0px');
+const corpoX = (j) => (tipoCol(j) === 'm' ? { pos: 'static', dir: 'auto', z: 'auto', sep: 'none', mw: '0px' } : { pos: 'sticky', dir: dirCol(j), z: '1', sep: tipoCol(j) === 't' ? SEP : 'none', mw: '104px' });
+const pontaX = (j) => ({ dir: dirCol(j), z: tipoCol(j) === 'm' ? 2 : 3, sep: tipoCol(j) === 't' ? SEP : 'none', mw: tipoCol(j) === 'm' ? '0px' : '104px' });
 let z = 0;
 const linhas = vis.map((c) => {
 const d = prof(c), desp = !!DESP[c.slice(0, 3)];
 const vs = cols.map((i, j) => (ok[j] ? soma(c, i) : null));
 const vals = vs.map((q, j) => cel(q, te[j], desp));
-if (multi) vals.push(cel(vs.reduce((s, q) => s + (q || 0), 0), teTot, desp));
+if (multi) { const tt = vs.reduce((s, q) => s + (q || 0), 0); vals.push(cel(tt, teTot, desp)); vals.push(cel(tt / nDiv, teTot / nDiv, desp)); }
+vals.forEach((x, j) => Object.assign(x, corpoX(j)));
 return { nome: nomeDe(c), ind: (d - 1) * 22, fw: d === 1 ? 700 : 400, bg: z++ % 2 ? '#F8F7F5' : '#FFFFFF', filhos: !!temFilha[c], sem: !temFilha[c], aberto: !!ab[c], sinal: ab[c] ? '−' : '+', tog: () => this.setState({ ab: Object.assign({}, ab, { [c]: !ab[c] }) }), vals: vals };
 });
 const MNL = { Jan: 'Janeiro', Fev: 'Fevereiro', Mar: 'Março', Abr: 'Abril', Mai: 'Maio', Jun: 'Junho', Jul: 'Julho', Ago: 'Agosto', Set: 'Setembro', Out: 'Outubro', Nov: 'Novembro', Dez: 'Dezembro' };
-const colsH = cols.map((i, j) => ({ t: MNL[ML[i].slice(0, 3)] + '/20' + ML[i].slice(4), sem: !ok[j] }));
-if (multi) colsH.push({ t: 'Total', sem: false });
+const colsH = cols.map((i, j) => ({ t: MNL[ML[i].slice(0, 3)] + '/20' + ML[i].slice(4), sem: !ok[j], temSub: !ok[j], sub: 'sem demonstrativo' }));
+if (multi) colsH.push({ t: 'Total', sem: false, temSub: false, sub: '' }, { t: 'Média', sem: false, temSub: true, sub: 'de ' + nOk + (nOk === 1 ? ' mês' : ' meses') });
+colsH.forEach((h, j) => Object.assign(h, pontaX(j)));
 const corR = (x) => (x < -0.004 ? '#9B1B42' : '#1E6B3A');
 const TOT = [['Total Entrada(+):', 'te', '#EFEDE9', '#050006'], ['Total Saída(-):', 'ts', '#FBE7EC', '#9B1B42'], ['Resultado(=):', 'res', '#E3F1E7', '']];
 const SH = (r) => (r === 0 ? 'inset 0 1px 0 #CFCAC2' : 'none');
-const totV = TOT.map((q) => { const vs = cols.map((i, j) => (ok[j] ? somaT(q[1], i) : null)); if (multi) vs.push(vs.reduce((s2, x) => s2 + (x || 0), 0)); return vs; });
+const totV = TOT.map((q) => { const vs = cols.map((i, j) => (ok[j] ? somaT(q[1], i) : null)); if (multi) { const tt = vs.reduce((s2, x) => s2 + (x || 0), 0); vs.push(tt, tt / nDiv); } return vs; });
 const totais = TOT.map((q, r) => ({ rot: q[0], bg: q[2], fg: q[3] || '#1E6B3A', sh: SH(r) }));
-const totCols = colsH.map((h, j) => ({ cel: TOT.map((q, r) => { const x = totV[r][j]; return { v: x === null ? '' : fv(x), bg: q[2], sh: SH(r), c: x === null ? '#050006' : q[3] || corR(x) }; }) }));
+const totCols = colsH.map((h, j) => Object.assign(pontaX(j), { cel: TOT.map((q, r) => { const x = totV[r][j]; return { v: x === null ? '' : fv(x), bg: q[2], sh: [r === 0 ? 'inset 0 1px 0 #CFCAC2' : '', tipoCol(j) === 't' ? SEP : ''].filter((y) => y).join(', ') || 'none', c: x === null ? '#050006' : q[3] || corR(x) }; }) }));
 const comF = usados.filter((c) => temFilha[c]);
 const fechadas = vis.filter((c) => temFilha[c] && !ab[c]), abertas = vis.filter((c) => temFilha[c] && ab[c]);
 const nAbrir = fechadas.length ? Math.min.apply(null, fechadas.map(prof)) : 0;
@@ -97,8 +104,8 @@ expNivel: () => this.setState({ ab: Object.assign({}, ab, so(comF.filter((c) => 
 retNivel: () => this.setState({ ab: so(Object.keys(ab).filter((c) => ab[c] && prof(c) < nFechar)) }),
 togPct: () => this.setState({ pct: !pct }),
 temNota: algum && faltamD.length > 0,
-nota: 'Sem demonstrativo colado na planilha: ' + faltamD.join(', ') + '. ' + (faltamD.length > 1 ? 'Essas colunas ficam' : 'Essa coluna fica') + ' em branco' + (multi ? ' e o total soma só os meses com demonstrativo.' : '.'),
-fonte: 'Fonte: Demonstrativo financeiro do Pacto (por receita/despesa e plano de contas), colado na planilha Cia Group · Demonstrativo. Valores em R$. O percentual em azul é a despesa sobre o total de entradas do mês.' + (grupo ? ' Caxangá, Espinheiro e Casa Forte somadas.' : '')
+nota: 'Sem demonstrativo colado na planilha: ' + faltamD.join(', ') + '. ' + (faltamD.length > 1 ? 'Essas colunas ficam' : 'Essa coluna fica') + ' em branco' + (multi ? ' e o total e a média contam só os meses com demonstrativo.' : '.'),
+fonte: 'Fonte: Demonstrativo financeiro do Pacto (por receita/despesa e plano de contas), colado na planilha Cia Group · Demonstrativo. Valores em R$. O percentual em azul é a despesa sobre o total de entradas do mês. A média é o total dividido pelos meses com demonstrativo no período.' + (grupo ? ' Caxangá, Espinheiro e Casa Forte somadas.' : '')
 }
 };
 }

@@ -1,4 +1,4 @@
-// Lógica da tela Fechamento: recebe os números da planilha (window.CIA_DADOS) e devolve os valores do modelo telas/fechamento.html.
+// Lógica da tela Resultado (fechamento): recebe os números da planilha (window.CIA_DADOS) e devolve os valores do modelo telas/fechamento.html.
 window.TELAS = window.TELAS || {};
 window.TELAS.fechamento = class Component extends DCLogic {
 constructor(props) { super(props); this.state = Object.assign({}, props && props.estado); }
@@ -55,6 +55,7 @@ const dif = (x, y) => { if (y === null) return { t: semComp, c: '#584F44' }; con
 const ENT = { op: 'E', inv: 'ie', fin: 'fe' }, SAI = { op: 'Sa', inv: 'is', fin: 'fs' };
 const NATS = [['op', 'Operacional', '#2D66AE'], ['inv', 'Investimento', '#2F855A'], ['fin', 'Financiamento', '#B5566B']];
 const nats = tem ? NATS.map((q) => { const val = P[q[0]], d = dif(val, A ? A[q[0]] : null); return { nome: q[1], cor: q[2], per: periodo, v: f(val), vc: cor(val), e: f(P[ENT[q[0]]]), s: f(P[SAI[q[0]]]), d: d.t, dc: d.c, abrir: () => this.setState({ cp: q[0] }) }; }) : [];
+const rt = tem ? { tit: multi ? 'Resultado no período' : 'Resultado no mês', per: periodo, v: (Math.round(P.res) > 0 ? '+' : '') + f(P.res), e: f(P.E + P.ie + P.fe), s: f(P.Sa + P.is + P.fs) } : { tit: '', per: '', v: '', e: '', s: '' };
 const cA = periodo, cB = temAnt ? (multi ? ML[pa] + ' a ' + ML[a - 1] : ML[a - 1]) : '—';
 const fe = S.fe || {}, aberto = (k) => !fe[k], tog = (k) => () => this.setState({ fe: Object.assign({}, fe, { [k]: !fe[k] }) });
 const dp = (x, y) => (y === null || Math.round(y) === 0 ? '—' : Math.abs((x - y) / Math.abs(y) * 100) < 0.05 ? '0,0%' : (x - y > 0 ? '+' : '−') + Math.abs((x - y) / Math.abs(y) * 100).toFixed(1).replace('.', ',') + '%');
@@ -124,7 +125,7 @@ sub: 'Fechamento pelo método direto · ' + (grupo ? 'Caxangá, Espinheiro e Cas
 chip: chip,
 aviso: '',
 tem: tem, semDados: !tem,
-nats: nats, op: op, blocos: blocos, cA: cA, cB: cB,
+nats: nats, rt: rt, op: op, blocos: blocos, cA: cA, cB: cB,
 pend: { tit: 'Fechamento de ' + periodo + ' ainda não disponível', txt: 'Ele aparece quando o demonstrativo do Pacto de todos os meses do período estiver colado na planilha.', dica: disp.length ? 'Com demonstrativo na planilha, nesta visão: ' + faixa(disp) + '.' : 'Nenhum mês com demonstrativo nesta visão.' },
 metodo: 'Fonte: Demonstrativo financeiro do Pacto por plano de contas, colado na planilha Cia Group · Demonstrativo. Cada conta entra com o próprio valor, sem repetir o das contas-filhas na conta-mãe. Operacional = receitas e despesas operacionais (001 e 002, sem as retiradas de sócios) e lançamentos sem plano de contas (010); Investimento = 003 e 004; Financiamento = 005, 006 e retiradas de sócios. Valores em R$, arredondados.',
 comp: compo

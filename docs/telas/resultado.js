@@ -1,4 +1,4 @@
-// Lógica da tela Resultado: recebe os números da planilha (window.CIA_DADOS) e devolve os valores do modelo telas/resultado.html.
+// Lógica da tela Caixa (fluxo de caixa): recebe os números da planilha (window.CIA_DADOS) e devolve os valores do modelo telas/resultado.html.
 window.TELAS = window.TELAS || {};
 window.TELAS.resultado = class Component extends DCLogic {
 constructor(props) { super(props); this.state = Object.assign({}, props && props.estado); }
@@ -44,8 +44,8 @@ return { m: ML[i].slice(0, 3).toLowerCase(), y: i === 0 || D.mi[i][1] === 1 ? St
 const iMax = r.indexOf(Math.max(...r)), iMin = r.indexOf(Math.min(...r));
 const rv = res(v);
 const dItem = (nome, val, dark) => ({ nome: nome, v: val, bg: dark ? '#050006' : '#F4F3F0', fg: dark ? '#FFFFFF' : '#050006', lb: dark ? '#C9C5BC' : '#584F44' });
-const det = grupo ? { tit: 'Resultado de ' + (multi ? ML[a] + ' a ' + ML[b] : ML[a]) + ', separado por unidade', itens: [dItem('Cia Group', fs(rv), true)].concat(['AC', 'LR', 'CF'].map((id) => dItem(nomes[id], fs(res(id))))) }
-: { tit: 'Resultado de ' + (multi ? ML[a] + ' a ' + ML[b] : ML[a]) + ', separado', itens: [dItem('Resultado', fs(rv), true), dItem(multi ? 'Disponibilidade no início' : 'Disponibilidade anterior', f(xa[0])), dItem(multi ? 'Disponibilidade no fim' : 'Disponibilidade', f(xb[1]))] };
+const det = grupo ? { tit: 'Geração de caixa de ' + (multi ? ML[a] + ' a ' + ML[b] : ML[a]) + ', separada por unidade', itens: [dItem('Cia Group', fs(rv), true)].concat(['AC', 'LR', 'CF'].map((id) => dItem(nomes[id], fs(res(id))))) }
+: { tit: 'Geração de caixa de ' + (multi ? ML[a] + ' a ' + ML[b] : ML[a]) + ', separada', itens: [dItem('Geração de caixa', fs(rv), true), dItem(multi ? 'Disponibilidade no início' : 'Disponibilidade anterior', f(xa[0])), dItem(multi ? 'Disponibilidade no fim' : 'Disponibilidade', f(xb[1]))] };
 const rotulos = [['Bradesco · conta corrente', 'C/C e caixa'], ['Banco do Brasil · conta corrente', 'C/C e caixa'], ['Caixa Econômica · conta corrente', 'C/C e caixa'], ['BNB · conta corrente', 'C/C e caixa'], ['Caixa interno (Adm)', 'C/C e caixa'], ['Stone', 'C/C e caixa'], ['Bradesco · aplicação', 'Aplicação'], ['Caixa Econômica · aplicação', 'Aplicação'], ['BNB · título', 'Título e garantia'], ['Capitalização', 'Título e garantia'], ['Fundo imobiliário', 'Título e garantia'], ['Banco do Brasil · garantia', 'Título e garantia']];
 const curto = (s) => s.replace('conta corrente', 'c/c').replace('Caixa Econômica', 'CEF').replace('Banco do Brasil', 'BB');
 const RING = [[14, '#00B894', '#050006'], [8, '#008A17', '#050006'], [9, '#EE7FAC', '#050006'], [15, '#257DE0', '#050006'], [16, '#F2A600', '#050006'], [18, '#6A4CE2', '#FFFFFF'], [19, '#EC4647', '#050006']];
@@ -102,7 +102,8 @@ bloco: box ? 'Bloco 2 · B2F Negócios' : 'Bloco 1 · Cia Group',
 nome: grupo ? 'Cia Group' : box ? 'Ciabox' : 'Cia ' + nomes[v],
 sub: (grupo ? 'Caxangá, Espinheiro e Casa Forte somadas' : box ? 'Visão individual, fora da soma do Cia Group' : 'Visão individual da unidade') + ' · ' + periodo,
 status: st,
-k: { resLabel: multi ? 'Resultado do período' : 'Resultado do mês', res: fs(rv), resAnt: resAnt,
+titGraf: 'Geração de caixa mês a mês · ' + ML[0].toLowerCase() + ' a ' + ML[N - 1].toLowerCase(),
+k: { resLabel: multi ? 'Geração de caixa do período' : 'Geração de caixa do mês', res: fs(rv), resAnt: resAnt,
 saldoLabel: multi ? 'Disponibilidade no fim do período' : 'Disponibilidade', saldo: f(xb[1]), saldoAnt: (multi ? 'No início do período: ' : 'Anterior: ') + f(xa[0]),
 extraLabel: box ? 'Resultado (caixa mínimo)' : 'Resultado sem retirada',
 extra: box ? f(xb[4]) : vazios ? 'Não informado' : fs(semRet),

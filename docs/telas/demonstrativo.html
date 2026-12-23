@@ -6,8 +6,8 @@
 <span style="font-size: 11px; font-weight: 600; color: #C9C5BC; letter-spacing: 0.16em; text-transform: uppercase">Painel de fluxo de caixa</span>
 </div>
 <div class="lat-troca" role="group" aria-label="Parte do painel" style="display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid #584F44; border-radius: 10px">
-<a href="#resultado" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Resultado</a>
-<a href="#fechamento" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Dashboard</a>
+<a href="#resultado" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Caixa</a>
+<a href="#fechamento" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; font-weight: 600; text-decoration: none">Resultado</a>
 <span aria-current="page" style="display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 7px; background: #FFFFFF; color: #050006; font-weight: 700">Demonstrativo</span>
 </div>
 <div class="lat-unidades" style="display: flex; flex-direction: column; gap: 22px">
@@ -28,7 +28,7 @@
 <span style="font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums">{{ it.res }}</span>
 </button>
 </sc-for>
-<span class="lat-nota" style="padding: 0 12px; font-size: 12px; color: #C9C5BC">Só visão individual. Não entra na soma do Cia Group. Valores ao lado: resultado do fluxo, em R$ mil.</span>
+<span class="lat-nota" style="padding: 0 12px; font-size: 12px; color: #C9C5BC">Só visão individual. Não entra na soma do Cia Group. Valores ao lado: geração de caixa, em R$ mil.</span>
 </div>
 </div>
 <div class="lat-rodape" style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 12px">
@@ -92,14 +92,14 @@ Instalar aplicativo
 <tr>
 <th class="dem-nome" scope="col" style="position: sticky; top: 0; left: 0; z-index: 3; background: #FFFFFF; text-align: left; padding: 12px 10px; border-bottom: 2px solid #050006; font-weight: 700">Nome</th>
 <sc-for list="{{ dm.cols }}" as="c" hint-placeholder-count="6">
-<th scope="col" style="position: sticky; top: 0; z-index: 2; background: #FFFFFF; text-align: right; padding: 12px 10px; border-bottom: 2px solid #050006; font-weight: 700; white-space: nowrap">{{ c.t }}<sc-if value="{{ c.sem }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #584F44">sem demonstrativo</span></sc-if></th>
+<th class="dem-dir" scope="col" style="position: sticky; top: 0; right: {{ c.dir }}; z-index: {{ c.z }}; min-width: {{ c.mw }}; background: #FFFFFF; box-shadow: {{ c.sep }}; text-align: right; padding: 12px 8px; border-bottom: 2px solid #050006; font-weight: 700; white-space: nowrap">{{ c.t }}<sc-if value="{{ c.temSub }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #584F44">{{ c.sub }}</span></sc-if></th>
 </sc-for>
 </tr>
 </thead>
 <tbody>
 <sc-for list="{{ dm.linhas }}" as="l" hint-placeholder-count="8">
 <tr>
-<th class="dem-nome" scope="row" style="position: sticky; left: 0; z-index: 1; background: {{ l.bg }}; text-align: left; padding: 8px 10px; font-weight: {{ l.fw }}; border-bottom: 1px solid #ECEAE6; min-width: 200px">
+<th class="dem-nome" scope="row" style="position: sticky; left: 0; z-index: 1; background: {{ l.bg }}; text-align: left; padding: 8px 10px; font-weight: {{ l.fw }}; border-bottom: 1px solid #ECEAE6; min-width: 190px">
 <span style="display: inline-flex; align-items: center; gap: 6px; margin-left: {{ l.ind }}px">
 <sc-if value="{{ l.filhos }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ l.tog }}" aria-expanded="{{ l.aberto }}" aria-label="Abrir ou fechar {{ l.nome }}" style="flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: #2D66AE; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer">{{ l.sinal }}</button></sc-if>
 <sc-if value="{{ l.sem }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; display: inline-block; width: 24px"></span></sc-if>
@@ -107,7 +107,7 @@ Instalar aplicativo
 </span>
 </th>
 <sc-for list="{{ l.vals }}" as="x" hint-placeholder-count="6">
-<td style="background: {{ l.bg }}; text-align: right; padding: 8px 10px; border-bottom: 1px solid #ECEAE6; white-space: nowrap; font-weight: {{ l.fw }}; color: {{ x.c }}">{{ x.v }}<sc-if value="{{ x.tp }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #2D66AE">{{ x.p }}</span></sc-if></td>
+<td class="dem-dir" style="position: {{ x.pos }}; right: {{ x.dir }}; z-index: {{ x.z }}; min-width: {{ x.mw }}; background: {{ l.bg }}; box-shadow: {{ x.sep }}; text-align: right; padding: 8px 8px; border-bottom: 1px solid #ECEAE6; white-space: nowrap; font-weight: {{ l.fw }}; color: {{ x.c }}">{{ x.v }}<sc-if value="{{ x.tp }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 11px; font-weight: 500; color: #2D66AE">{{ x.p }}</span></sc-if></td>
 </sc-for>
 </tr>
 </sc-for>
@@ -120,9 +120,9 @@ Instalar aplicativo
 </sc-for>
 </th>
 <sc-for list="{{ dm.totCols }}" as="k" hint-placeholder-count="6">
-<td style="position: sticky; bottom: 0; z-index: 2; padding: 0; background: #FFFFFF; text-align: right; font-weight: 700; white-space: nowrap">
+<td class="dem-dir" style="position: sticky; bottom: 0; right: {{ k.dir }}; z-index: {{ k.z }}; min-width: {{ k.mw }}; padding: 0; background: #FFFFFF; text-align: right; font-weight: 700; white-space: nowrap">
 <sc-for list="{{ k.cel }}" as="x" hint-placeholder-count="3">
-<div style="height: 40px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; background: {{ x.bg }}; box-shadow: {{ x.sh }}; color: {{ x.c }}">{{ x.v }}</div>
+<div style="height: 40px; display: flex; align-items: center; justify-content: flex-end; padding: 0 8px; background: {{ x.bg }}; box-shadow: {{ x.sh }}; color: {{ x.c }}">{{ x.v }}</div>
 </sc-for>
 </td>
 </sc-for>
